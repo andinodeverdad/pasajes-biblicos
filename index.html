@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ee">
+<title>Pasajes Bíblicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="readings.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand"><span class="book" aria-hidden="true">♱</span><span id="brand">Pasajes Bíblicos</span></span>
+    <div class="toggle" role="group" aria-label="Idioma de lectura">
+      <button type="button" lang="es" data-language="es" aria-pressed="true">Español</button>
+      <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <time id="date"></time>
+      <h1 id="title">Lectura del día</h1>
+    </div>
+  </section>
+  <article class="reading" aria-labelledby="reference" aria-live="polite">
+    <span class="rule" aria-hidden="true"></span>
+    <h2 id="reference"></h2>
+    <p class="edition"><a id="edition"></a></p>
+    <div id="verses"></div>
+  </article>
+  <noscript>Activa JavaScript para ver la lectura del día. Enable JavaScript to see the daily reading.</noscript>
+</main>
+</body>
+</html>
