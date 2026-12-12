@@ -5,6 +5,11 @@ const locales = {
     selectedTitle: 'Lecturas de la misa',
     inputLabel: 'Fecha de lectura',
     label: 'Idioma de lectura',
+    days: 'Cambiar de día',
+    previous: 'Día anterior',
+    next: 'Día siguiente',
+    sections: 'Secciones de la misa',
+    sectionLabels: { readings: 'Lecturas', psalm: 'Salmo', gospel: 'Evangelio' },
     readingTitle: 'Lecturas de la misa',
     dateLabel: 'Consultar el calendario de 2027',
     today: 'Volver a hoy',
@@ -29,6 +34,11 @@ const locales = {
     selectedTitle: 'Mass readings',
     inputLabel: 'Reading date',
     label: 'Reading language',
+    days: 'Change reading date',
+    previous: 'Previous day',
+    next: 'Next day',
+    sections: 'Mass reading sections',
+    sectionLabels: { readings: 'Readings', psalm: 'Psalm', gospel: 'Gospel' },
     readingTitle: 'Mass readings',
     dateLabel: 'Browse the 2027 calendar',
     today: 'Back to today',
@@ -55,6 +65,13 @@ const vatican = document.querySelector('#vatican');
 const usccb = document.querySelector('#usccb');
 const calendarDate = document.querySelector('#calendar-date');
 const today = document.querySelector('#today');
+const dayNavigation = document.querySelector('.day-navigation');
+const previousDay = document.querySelector('#previous-day');
+const nextDay = document.querySelector('#next-day');
+const sectionGroup = document.querySelector('.reading-buttons');
+const sectionButtons = sectionGroup.querySelectorAll('[data-section]');
+let activeSection = 'readings';
+let browsedDate = '';
 const citations = document.querySelector('#citations');
 const note = document.querySelector('#calendar-note');
 const textStatus = document.querySelector('#text-status');
@@ -110,9 +127,9 @@ function addPassage(container, alternatives, kind, locale) {
 async function render(now = new Date()) {
   const version = ++renderVersion;
   const activeLanguage = language;
-  const selected = calendarDate.value && calendarDate.validity.valid;
-  const readingDate = selected ? new Date(`${calendarDate.value}T12:00:00`) : now;
+  const readingDate = browsedDate ? new Date(`${browsedDate}T12:00:00`) : now;
   const { year, month, day, iso } = localDate(readingDate);
+  const selected = iso !== localDate(now).iso;
   const locale = locales[language];
   document.documentElement.lang = language;
   document.title = locale.brand;
@@ -128,18 +145,26 @@ async function render(now = new Date()) {
   date.textContent = new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(readingDate);
   document.querySelector('#date-label').textContent = locale.dateLabel;
   document.querySelector('#input-label').textContent = locale.inputLabel;
+  dayNavigation.setAttribute('aria-label', locale.days);
+  previousDay.setAttribute('aria-label', locale.previous);
+  nextDay.setAttribute('aria-label', locale.next);
+  sectionGroup.setAttribute('aria-label', locale.sections);
+  for (const button of sectionButtons) {
+    button.textContent = locale.sectionLabels[button.dataset.section];
+  }
   today.textContent = locale.today;
   today.hidden = !selected;
   const entry = massReadings2027[iso] ?? adventReadings2026[iso];
   document.querySelector('#description').hidden = Boolean(entry);
   citations.hidden = !entry;
+  sectionGroup.hidden = !entry;
   note.hidden = !entry;
   note.textContent = entry ? locale.calendarNote + (entry.varies ? locale.variation : '') : '';
   const readings = entry?.[language] ?? [];
-  const displayOrder = [...readings.filter(([kind]) => kind === 'gospel'), ...readings.filter(([kind]) => kind !== 'gospel')];
-  const cards = displayOrder.map(([kind, reference]) => {
+  const cards = readings.map(([kind, reference]) => {
     const row = document.createElement('div');
     if (kind === 'gospel') row.className = 'gospel';
+    row.dataset.readingSection = kind === 'gospel' || kind === 'psalm' ? kind : 'readings';
     const label = document.createElement('dt');
     const value = document.createElement('dd');
     label.textContent = typeof kind === 'number'
@@ -155,6 +180,7 @@ async function render(now = new Date()) {
     return { row, body, kind, reference };
   });
   citations.replaceChildren(...cards.map(card => card.row));
+  showSection(activeSection);
   vatican.textContent = locale.vaticanLabel;
   vatican.href = `https://www.vaticannews.va/${locale.vaticanPath}/${year}/${month}/${day}.html`;
   usccb.textContent = locale.usccbLabel;
@@ -180,6 +206,32 @@ async function render(now = new Date()) {
   }
 }
 
+function showSection(section) {
+  activeSection = section;
+  for (const button of sectionButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.section === section));
+  }
+  for (const row of citations.children) {
+    row.hidden = row.dataset.readingSection !== section;
+  }
+}
+
+for (const button of sectionButtons) {
+  button.addEventListener('click', () => showSection(button.dataset.section));
+}
+
+function browseDay(offset) {
+  const target = new Date(`${date.dateTime}T12:00:00`);
+  target.setDate(target.getDate() + offset);
+  const { iso } = localDate(target);
+  browsedDate = iso === localDate(new Date()).iso ? '' : iso;
+  calendarDate.value = iso >= calendarDate.min && iso <= calendarDate.max ? iso : '';
+  render();
+}
+
+previousDay.addEventListener('click', () => browseDay(-1));
+nextDay.addEventListener('click', () => browseDay(1));
+
 for (const button of buttons) {
   button.addEventListener('click', () => {
     language = button.dataset.language;
@@ -190,7 +242,7 @@ for (const button of buttons) {
 
 function refreshDate() {
   const now = new Date();
-  if (!calendarDate.value && localDate(now).iso !== date.dateTime) render(now);
+  if (!browsedDate && localDate(now).iso !== date.dateTime) render(now);
 }
 
 calendarDate.addEventListener('change', () => {
@@ -198,12 +250,14 @@ calendarDate.addEventListener('change', () => {
     calendarDate.reportValidity();
     return;
   }
+  browsedDate = calendarDate.value === localDate(new Date()).iso ? '' : calendarDate.value;
   render();
 });
 today.addEventListener('click', () => {
   calendarDate.value = '';
+  browsedDate = '';
   render();
-  calendarDate.focus();
+  nextDay.focus();
 });
 
 render();

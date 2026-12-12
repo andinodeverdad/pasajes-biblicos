@@ -99,3 +99,24 @@ summary { min-height: 44px; padding-block: 12px; color: var(--muted); cursor: po
   #citations { grid-template-columns: minmax(0, 1fr); }
   #citations > div { padding-inline: 19px; }
 }
+
+.day-navigation, .reading-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.day-navigation { flex-wrap: wrap; }
+.day-navigation time { padding-inline: 3px; }
+.day-navigation button { min-width: 44px; border: 1px solid var(--line); }
+.day-navigation button span { font-size: 19px; }
+.reading-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 460px);
+  padding: 3px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.reading-buttons button { padding-inline: 5px; }
+#citations { grid-template-columns: minmax(0, 1fr); }

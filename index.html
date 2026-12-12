@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=full-text">
+<link rel="stylesheet" href="style.css?v=reading-buttons">
 <script src="readings-december-2026.js" defer></script>
 <script src="readings-2027.js" defer></script>
-<script src="app.js?v=full-text" defer></script>
+<script src="app.js?v=reading-buttons" defer></script>
 </head>
 <body>
 <header class="top">
@@ -25,11 +25,21 @@
 </header>
 <main>
   <header class="intro">
-    <time id="date"></time>
+    <div class="day-navigation" role="group" aria-label="Cambiar de día">
+      <button id="previous-day" type="button" aria-label="Día anterior"><span aria-hidden="true">←</span></button>
+      <time id="date"></time>
+      <button id="next-day" type="button" aria-label="Día siguiente"><span aria-hidden="true">→</span></button>
+      <button id="today" type="button" hidden>Volver a hoy</button>
+    </div>
     <h1 id="title">Lecturas de hoy</h1>
   </header>
   <section class="reading" aria-labelledby="reading-title">
     <h2 class="visually-hidden" id="reading-title">Lecturas de la misa</h2>
+    <div class="reading-buttons" role="group" aria-label="Secciones de la misa" hidden>
+      <button type="button" data-section="readings" aria-pressed="true" aria-controls="citations">Lecturas</button>
+      <button type="button" data-section="psalm" aria-pressed="false" aria-controls="citations">Salmo</button>
+      <button type="button" data-section="gospel" aria-pressed="false" aria-controls="citations">Evangelio</button>
+    </div>
     <div aria-live="polite">
       <dl id="citations" hidden></dl>
       <p id="text-status" role="status" hidden></p>
@@ -47,7 +57,6 @@
     <div class="date-picker">
       <label class="visually-hidden" for="calendar-date" id="input-label">Fecha de lectura</label>
       <input type="date" id="calendar-date" min="2027-01-01" max="2027-12-31">
-      <button id="today" type="button" hidden>Volver a hoy</button>
     </div>
   </details>
 </main>
