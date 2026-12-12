@@ -82,3 +82,20 @@ summary { min-height: 44px; padding-block: 12px; color: var(--muted); cursor: po
   #citations > div { padding-inline: 13px; }
   #citations > .gospel { padding-inline: 19px; }
 }
+
+.passage {
+  max-width: 67ch;
+  font: 400 clamp(18px, 2.1vw, 21px)/1.6 Georgia, serif;
+  overflow-wrap: break-word;
+}
+.passage p { margin: .8em 0 0; }
+#citations > .gospel:has(.passage p) {
+  background: linear-gradient(105deg, #173b2e 20%, #173b2ef5 65%, #173b2ee8), #173b2e url(hero.jpg) right 53% / cover;
+}
+.alternate { display: block; margin-top: 1em; font: 700 13px 'DM Sans', system-ui, sans-serif; }
+#text-status, #edition-note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+#edition { color: var(--green); text-underline-offset: 3px; }
+@media (max-width: 650px) {
+  #citations { grid-template-columns: minmax(0, 1fr); }
+  #citations > div { padding-inline: 19px; }
+}
