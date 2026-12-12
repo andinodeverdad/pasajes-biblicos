@@ -143,3 +143,32 @@ h2 { font-size: clamp(29px, 5vw, 46px); line-height: 1.16; margin: 0; text-align
 @media (max-height: 450px) and (orientation: landscape) {
   .hero { min-height: 180px; }
 }
+
+.date-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+.date-picker label { flex-basis: 100%; font-size: 14px; }
+.date-picker input {
+  min-height: 44px;
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #ded2bf;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+}
+#today {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#citations { margin: 20px 0 0; text-align: left; }
+#citations div { padding: 10px 0; border-top: 1px solid #eae1d3; }
+#citations dt { font-size: 14px; color: var(--muted); font-weight: 700; }
+#citations dd { margin: 3px 0 0; font: 19px/1.45 Georgia, serif; }
+#calendar-note { font-size: 13px; color: var(--muted); text-align: left; }

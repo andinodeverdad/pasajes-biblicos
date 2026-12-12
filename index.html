@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=mass">
-<script src="app.js?v=mass" defer></script>
+<link rel="stylesheet" href="style.css?v=2027">
+<script src="readings-2027.js" defer></script>
+<script src="app.js?v=2027" defer></script>
 </head>
 <body>
 <header class="top">
@@ -31,6 +32,15 @@
   <section class="reading" aria-labelledby="reading-title">
     <span class="rule" aria-hidden="true"></span>
     <h2 id="reading-title">Evangelio y lecturas</h2>
+    <div class="date-picker">
+      <label for="calendar-date" id="date-label">Consultar otra fecha de 2027</label>
+      <input type="date" id="calendar-date" min="2027-01-01" max="2027-12-31">
+      <button id="today" type="button" hidden>Hoy</button>
+    </div>
+    <div aria-live="polite">
+      <dl id="citations" hidden></dl>
+      <p id="calendar-note" hidden></p>
+    </div>
     <p id="description">Consulta las lecturas de la misa de hoy en el leccionario de la USCCB. Para el Evangelio y la reflexión del día, visita Vatican News.</p>
     <a class="reading-link" id="usccb" href="https://bible.usccb.org/es/lectura-diaria-de-la-biblia">Leer en la USCCB</a>
     <a class="lectionary-link" id="vatican" href="https://www.vaticannews.va/es/evangelio-de-hoy.html">Evangelio y reflexión en Vatican News</a>
