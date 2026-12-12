@@ -93,7 +93,7 @@ function localDate(now) {
 
 function getPassageMonth(month) {
   if (!passageMonths.has(month)) {
-    const request = fetch(`passages/${month}.json?v=1`)
+    const request = fetch(`passages/${month}.json?v=2`)
       .then(response => {
         if (!response.ok) throw new Error('Could not load passages');
         return response.json();

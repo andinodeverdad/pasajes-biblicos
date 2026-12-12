@@ -15,4 +15,12 @@ const adventReadings2026 = {
     en: [['first', 'Numbers 24:2–7, 15–17a'], ['psalm', 'Psalm 25:4–5ab, 6 and 7bc, 8–9'], ['gospel', 'Matthew 21:23–27']],
     es: [['first', 'Números 24, 2–7. 15–17a'], ['psalm', 'Salmo 24, 4–5ab. 6 y 7bc. 8–9'], ['gospel', 'Mateo 21, 23–27']],
   },
+  '2026-12-15': {
+    en: [['first', 'Zephaniah 3:1–2, 9–13'], ['psalm', 'Psalm 34:2–3, 6–7, 17–18, 19 and 23'], ['gospel', 'Matthew 21:28–32']],
+    es: [['first', 'Sofonías 3, 1–2. 9–13'], ['psalm', 'Salmo 33, 2–3. 6–7. 17–18. 19 y 23'], ['gospel', 'Mateo 21, 28–32']],
+  },
+  '2026-12-16': {
+    en: [['first', 'Isaiah 45:6c–8, 18, 21c–25'], ['psalm', 'Psalm 85:9ab and 10, 11–12, 13–14'], ['gospel', 'Luke 7:18b–23']],
+    es: [['first', 'Isaías 45, 6c–8. 18. 21c–25'], ['psalm', 'Salmo 84, 9ab y 10. 11–12. 13–14'], ['gospel', 'Lucas 7, 18b–23']],
+  },
 };
