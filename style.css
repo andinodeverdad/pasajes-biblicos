@@ -1,174 +1,84 @@
 :root {
   color-scheme: light;
-  --paper: #f8f5ee;
-  --ink: #30281f;
-  --muted: #6b5842;
-  --accent: #966633;
+  --paper: #f5f5ee;
+  --ink: #202d25;
+  --muted: #526258;
+  --green: #173b2e;
+  --line: #d8ded2;
+  --serif: 'Instrument Serif', Georgia, serif;
   font-family: 'DM Sans', system-ui, sans-serif;
-  background: var(--paper);
   color: var(--ink);
+  background: var(--paper);
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   margin: 0;
   padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   padding-bottom: env(safe-area-inset-bottom);
 }
-.top {
-  padding-top: env(safe-area-inset-top);
-  border-bottom: 1px solid #e5ded1;
-  background: var(--paper);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+}
+.bar, main { width: min(100% - 36px, 920px); margin-inline: auto; }
 .bar {
-  width: min(100% - 40px, 1120px);
-  min-height: 76px;
-  margin: auto;
   display: flex;
+  min-height: 72px;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font: 600 clamp(16px, 2.4vw, 22px)/1.15 'Playfair Display', Georgia, serif;
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: clamp(14px, 3.4vw, 17px); }
+.book { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #dce7d9; color: var(--green); }
+.toggle { flex: none; display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+button { min-height: 44px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: inherit; font: 700 13px 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--green); color: white; }
+:focus-visible { outline: 2px solid #437353; outline-offset: 3px; }
+main { padding-block: clamp(26px, 5vw, 58px) 42px; }
+.intro { margin-bottom: clamp(18px, 3vw, 30px); }
+time { color: var(--muted); font-size: 14px; font-weight: 700; }
+h1 { margin: 5px 0 0; font: 400 clamp(46px, 8vw, 83px)/.98 var(--serif); letter-spacing: -.025em; }
+#citations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+#citations > div { min-width: 0; padding: 17px 20px; background: #e8ede2; border-radius: 14px; }
+#citations > .gospel {
+  grid-column: 1 / -1;
+  background: linear-gradient(90deg, #173b2e 38%, #173b2eec 62%, #173b2e68), #173b2e url(hero.jpg) right 53% / cover;
+  color: #fffdf3;
+  padding: clamp(20px, 4vw, 38px);
 }
-.book {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  background: #ede3d2;
-  border-radius: 50%;
-  color: #795026;
-  font: 24px Georgia, serif;
+dt { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+dd { margin: 5px 0 0; font: 400 clamp(25px, 4vw, 39px)/1.08 var(--serif); overflow-wrap: anywhere; }
+.gospel dt { color: #cfe4cb; }
+.gospel dd { font-size: clamp(37px, 7vw, 65px); }
+#calendar-note, #description { color: var(--muted); line-height: 1.5; }
+#calendar-note { margin: 13px 0 0; font-size: 13px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 17px; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.reading-link { background: var(--green); color: white; border-radius: 999px; padding: 0 16px; text-decoration: none; }
+.lectionary-link { color: var(--green); }
+.calendar { border-top: 1px solid var(--line); margin-top: 22px; }
+summary { min-height: 44px; padding-block: 12px; color: var(--muted); cursor: pointer; font-size: 14px; }
+.date-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 0 10px; }
+.date-picker input { min-height: 44px; max-width: 100%; padding: 6px 10px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+#today { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 420px) {
+  .bar, main { width: calc(100% - 28px); }
+  .bar { min-height: 62px; }
+  .book { width: 24px; height: 24px; }
+  #citations > div { padding-inline: 13px; }
+  #citations > .gospel { padding-inline: 19px; }
 }
-.toggle {
-  flex: none;
-  display: flex;
-  gap: 3px;
-  padding: 4px;
-  border: 1px solid #ded2bf;
-  border-radius: 40px;
-  background: #eee8db;
-}
-button {
-  min-height: 44px;
-  border: 0;
-  border-radius: 30px;
-  padding: 8px 12px;
-  color: #574b3c;
-  background: transparent;
-  cursor: pointer;
-  font: 700 13px/1.35 'DM Sans', system-ui, sans-serif;
-}
-button[aria-pressed="true"] { background: #52402c; color: #fff9ef; }
-button:focus-visible, a:focus-visible { outline: 2px solid #8a5d2c; outline-offset: 3px; }
-main { width: min(100% - 40px, 1120px); margin: 24px auto 56px; }
-.hero {
-  min-height: clamp(275px, 36vw, 414px);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  text-align: center;
-  border-radius: 22px;
-  color: #fffaf0;
-  background: linear-gradient(180deg, #251a1090, #241b14a8), #584734 url(hero.jpg) center 54% / cover;
-}
-.hero-copy { padding: 24px 18px 62px; }
-time { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; }
-h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
-h1 { font-size: clamp(43px, 7.6vw, 88px); line-height: 1.05; margin: 16px 0 0; }
-.reading {
-  position: relative;
-  width: min(100% - 24px, 750px);
-  margin: -48px auto 0;
-  background: #fffdf8;
-  border: 1px solid #eae1d3;
-  border-radius: 17px;
-  padding: 33px clamp(20px, 6.5vw, 82px) 42px;
-  box-shadow: 0 16px 44px #45301810;
-}
-.rule { display: block; width: 37px; height: 2px; background: #ae8050; margin: 0 auto 17px; }
-h2 { font-size: clamp(29px, 5vw, 46px); line-height: 1.16; margin: 0; text-align: center; }
-.reading { text-align: center; }
-#description {
-  max-width: 46ch;
-  margin: 16px auto 22px;
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-.reading-link, .lectionary-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  min-height: 44px;
-  margin-inline: auto;
-  padding: 8px 16px;
-  font-weight: 700;
-  text-underline-offset: 3px;
-}
-.reading-link {
-  border-radius: 24px;
-  color: #fff9ef;
-  background: #52402c;
-  text-decoration: none;
-}
-.lectionary-link { margin-top: 8px; color: var(--muted); }
-@media (max-width: 600px) {
-  .top { position: sticky; top: 0; z-index: 1; }
-  .bar, main { width: calc(100% - 24px); }
-  .bar { min-height: 64px; }
-  .brand { gap: 7px; }
-  .book { width: 29px; height: 29px; font-size: 19px; }
-  button { padding-inline: 9px; }
-  main { margin-top: 12px; }
-  .hero { min-height: 210px; border-radius: 15px; }
-  .hero-copy { padding-bottom: 45px; }
-  h1 { font-size: clamp(36px, 10vw, 58px); }
-  time { letter-spacing: .11em; }
-  .reading {
-    width: calc(100% - 12px);
-    margin-top: -25px;
-    padding: 24px clamp(14px, 4vw, 24px) 32px;
-  }
-
-}
-
-@media (max-height: 450px) and (orientation: landscape) {
-  .hero { min-height: 180px; }
-}
-
-.date-picker {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 18px 0;
-}
-.date-picker label { flex-basis: 100%; font-size: 14px; }
-.date-picker input {
-  min-height: 44px;
-  max-width: 100%;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid #ded2bf;
-  border-radius: 8px;
-  padding: 6px 10px;
-  font: inherit;
-}
-#today {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#citations { margin: 20px 0 0; text-align: left; }
-#citations div { padding: 10px 0; border-top: 1px solid #eae1d3; }
-#citations dt { font-size: 14px; color: var(--muted); font-weight: 700; }
-#citations dd { margin: 3px 0 0; font: 19px/1.45 Georgia, serif; }
-#calendar-note { font-size: 13px; color: var(--muted); text-align: left; }

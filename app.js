@@ -1,34 +1,38 @@
 const locales = {
   es: {
     brand: 'Pasajes Bíblicos',
-    title: 'Lecturas de la misa',
+    title: 'Lecturas de hoy',
+    selectedTitle: 'Lecturas de la misa',
+    inputLabel: 'Fecha de lectura',
     label: 'Idioma de lectura',
-    readingTitle: 'Evangelio y lecturas',
-    dateLabel: 'Consultar otra fecha de 2027',
-    today: 'Hoy',
+    readingTitle: 'Lecturas de la misa',
+    dateLabel: 'Consultar el calendario de 2027',
+    today: 'Volver a hoy',
     calendarNote: 'Calendario litúrgico de Estados Unidos.',
     variation: ' Las lecturas pueden variar según el calendario local o la celebración.',
     labels: { first: 'Primera lectura', psalm: 'Salmo responsorial', second: 'Segunda lectura', gospel: 'Evangelio', epistle: 'Epístola' },
     description: 'Consulta las lecturas de la misa en el leccionario de la USCCB. Para el Evangelio y la reflexión del día, visita Vatican News.',
-    vaticanLabel: 'Evangelio y reflexión en Vatican News',
+    vaticanLabel: 'Reflexión en Vatican News',
     vaticanPath: 'es/evangelio-de-hoy',
-    usccbLabel: 'Leer en la USCCB',
+    usccbLabel: 'Leer textos completos',
     usccbPath: 'es/bible/lecturas',
   },
   en: {
     brand: 'Bible Passages',
-    title: 'Daily Mass Readings',
+    title: 'Today’s readings',
+    selectedTitle: 'Mass readings',
+    inputLabel: 'Reading date',
     label: 'Reading language',
-    readingTitle: 'Gospel and readings',
-    dateLabel: 'Browse another date in 2027',
-    today: 'Today',
+    readingTitle: 'Mass readings',
+    dateLabel: 'Browse the 2027 calendar',
+    today: 'Back to today',
     calendarNote: 'United States liturgical calendar.',
     variation: ' Readings may vary by local calendar or celebration.',
     labels: { first: 'First reading', psalm: 'Responsorial psalm', second: 'Second reading', gospel: 'Gospel', epistle: 'Epistle' },
     description: 'Find the full Mass readings in the USCCB lectionary. For the daily Gospel and reflection, visit Vatican News.',
-    vaticanLabel: 'Gospel and reflection on Vatican News',
+    vaticanLabel: 'Reflection on Vatican News',
     vaticanPath: 'en/word-of-the-day',
-    usccbLabel: 'Read on the USCCB site',
+    usccbLabel: 'Read the full texts',
     usccbPath: 'bible/readings',
   },
 };
@@ -61,7 +65,7 @@ function render(now = new Date()) {
   document.documentElement.lang = language;
   document.title = locale.brand;
   document.querySelector('#brand').textContent = locale.brand;
-  document.querySelector('#title').textContent = locale.title;
+  document.querySelector('#title').textContent = selected ? locale.selectedTitle : locale.title;
   document.querySelector('#reading-title').textContent = locale.readingTitle;
   document.querySelector('#description').textContent = locale.description;
   document.querySelector('.toggle').setAttribute('aria-label', locale.label);
@@ -71,14 +75,19 @@ function render(now = new Date()) {
   date.dateTime = iso;
   date.textContent = new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(readingDate);
   document.querySelector('#date-label').textContent = locale.dateLabel;
+  document.querySelector('#input-label').textContent = locale.inputLabel;
   today.textContent = locale.today;
   today.hidden = !selected;
-  const entry = massReadings2027[iso];
+  const entry = massReadings2027[iso] ?? adventReadings2026[iso];
+  document.querySelector('#description').hidden = Boolean(entry);
   citations.hidden = !entry;
   note.hidden = !entry;
   note.textContent = entry ? locale.calendarNote + (entry.varies ? locale.variation : '') : '';
-  citations.replaceChildren(...(entry?.[language] ?? []).map(([kind, reference]) => {
+  const readings = entry?.[language] ?? [];
+  const displayOrder = [...readings.filter(([kind]) => kind === 'gospel'), ...readings.filter(([kind]) => kind !== 'gospel')];
+  citations.replaceChildren(...displayOrder.map(([kind, reference]) => {
     const row = document.createElement('div');
+    if (kind === 'gospel') row.className = 'gospel';
     const label = document.createElement('dt');
     const value = document.createElement('dd');
     label.textContent = typeof kind === 'number'

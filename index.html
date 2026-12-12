@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f8f5ee">
+<meta name="theme-color" content="#f5f5ee">
 <title>Pasajes Bíblicos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2027">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=daily">
+<script src="readings-december-2026.js" defer></script>
 <script src="readings-2027.js" defer></script>
-<script src="app.js?v=2027" defer></script>
+<script src="app.js?v=daily" defer></script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <span class="brand"><span class="book" aria-hidden="true">♱</span><span id="brand">Pasajes Bíblicos</span></span>
+    <span class="brand"><span class="book" aria-hidden="true">✦</span><span id="brand">Pasajes Bíblicos</span></span>
     <div class="toggle" role="group" aria-label="Idioma de lectura">
       <button type="button" lang="es" data-language="es" aria-pressed="true">Español</button>
       <button type="button" lang="en" data-language="en" aria-pressed="false">English</button>
@@ -23,28 +24,30 @@
   </div>
 </header>
 <main>
-  <section class="hero" aria-labelledby="title">
-    <div class="hero-copy">
-      <time id="date"></time>
-      <h1 id="title">Lecturas de la misa</h1>
-    </div>
-  </section>
+  <header class="intro">
+    <time id="date"></time>
+    <h1 id="title">Lecturas de hoy</h1>
+  </header>
   <section class="reading" aria-labelledby="reading-title">
-    <span class="rule" aria-hidden="true"></span>
-    <h2 id="reading-title">Evangelio y lecturas</h2>
-    <div class="date-picker">
-      <label for="calendar-date" id="date-label">Consultar otra fecha de 2027</label>
-      <input type="date" id="calendar-date" min="2027-01-01" max="2027-12-31">
-      <button id="today" type="button" hidden>Hoy</button>
-    </div>
+    <h2 class="visually-hidden" id="reading-title">Lecturas de la misa</h2>
     <div aria-live="polite">
       <dl id="citations" hidden></dl>
       <p id="calendar-note" hidden></p>
+      <p id="description">Consulta las lecturas de la misa en el leccionario de la USCCB.</p>
     </div>
-    <p id="description">Consulta las lecturas de la misa de hoy en el leccionario de la USCCB. Para el Evangelio y la reflexión del día, visita Vatican News.</p>
-    <a class="reading-link" id="usccb" href="https://bible.usccb.org/es/lectura-diaria-de-la-biblia">Leer en la USCCB</a>
-    <a class="lectionary-link" id="vatican" href="https://www.vaticannews.va/es/evangelio-de-hoy.html">Evangelio y reflexión en Vatican News</a>
+    <div class="links">
+      <a class="reading-link" id="usccb" href="https://bible.usccb.org/es/lectura-diaria-de-la-biblia">Leer textos completos</a>
+      <a class="lectionary-link" id="vatican" href="https://www.vaticannews.va/es/evangelio-de-hoy.html">Reflexión en Vatican News</a>
+    </div>
   </section>
+  <details class="calendar">
+    <summary id="date-label">Consultar el calendario de 2027</summary>
+    <div class="date-picker">
+      <label class="visually-hidden" for="calendar-date" id="input-label">Fecha de lectura</label>
+      <input type="date" id="calendar-date" min="2027-01-01" max="2027-12-31">
+      <button id="today" type="button" hidden>Volver a hoy</button>
+    </div>
+  </details>
 </main>
 </body>
 </html>
