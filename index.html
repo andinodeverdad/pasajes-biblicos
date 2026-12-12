@@ -2,15 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f8f5ee">
 <title>Pasajes Bíblicos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="readings.js" defer></script>
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=mass">
+<script src="app.js?v=mass" defer></script>
 </head>
 <body>
 <header class="top">
@@ -26,16 +25,16 @@
   <section class="hero" aria-labelledby="title">
     <div class="hero-copy">
       <time id="date"></time>
-      <h1 id="title">Lectura del día</h1>
+      <h1 id="title">Lecturas de la misa</h1>
     </div>
   </section>
-  <article class="reading" aria-labelledby="reference" aria-live="polite">
+  <section class="reading" aria-labelledby="reading-title">
     <span class="rule" aria-hidden="true"></span>
-    <h2 id="reference"></h2>
-    <p class="edition"><a id="edition"></a></p>
-    <div id="verses"></div>
-  </article>
-  <noscript>Activa JavaScript para ver la lectura del día. Enable JavaScript to see the daily reading.</noscript>
+    <h2 id="reading-title">Evangelio y lecturas</h2>
+    <p id="description">Consulta las lecturas de la misa de hoy en el leccionario de la USCCB. Para el Evangelio y la reflexión del día, visita Vatican News.</p>
+    <a class="reading-link" id="usccb" href="https://bible.usccb.org/es/lectura-diaria-de-la-biblia">Leer en la USCCB</a>
+    <a class="lectionary-link" id="vatican" href="https://www.vaticannews.va/es/evangelio-de-hoy.html">Evangelio y reflexión en Vatican News</a>
+  </section>
 </main>
 </body>
 </html>
