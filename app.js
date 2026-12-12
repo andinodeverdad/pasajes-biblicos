@@ -11,7 +11,7 @@ const locales = {
     sections: 'Secciones de la misa',
     sectionLabels: { readings: 'Lecturas', psalm: 'Salmo', gospel: 'Evangelio' },
     readingTitle: 'Lecturas de la misa',
-    dateLabel: 'Consultar el calendario de 2027',
+    dateLabel: 'Consultar el calendario',
     today: 'Volver a hoy',
     calendarNote: 'Calendario litúrgico de Estados Unidos.',
     edition: 'Torres Amat (1883–1884)',
@@ -22,7 +22,7 @@ const locales = {
     alternate: 'Lectura alternativa',
     variation: ' Las lecturas pueden variar según el calendario local o la celebración.',
     labels: { first: 'Primera lectura', psalm: 'Salmo responsorial', second: 'Segunda lectura', gospel: 'Evangelio', epistle: 'Epístola' },
-    description: 'Consulta las lecturas de la misa en el leccionario de la USCCB. Para el Evangelio y la reflexión del día, visita Vatican News.',
+    description: 'Esta fecha está fuera del calendario guardado. Consulta las lecturas de la misa en el leccionario de la USCCB.',
     vaticanLabel: 'Reflexión en Vatican News',
     vaticanPath: 'es/evangelio-de-hoy',
     usccbLabel: 'Ver el leccionario de la USCCB',
@@ -40,7 +40,7 @@ const locales = {
     sections: 'Mass reading sections',
     sectionLabels: { readings: 'Readings', psalm: 'Psalm', gospel: 'Gospel' },
     readingTitle: 'Mass readings',
-    dateLabel: 'Browse the 2027 calendar',
+    dateLabel: 'Browse the calendar',
     today: 'Back to today',
     calendarNote: 'United States liturgical calendar.',
     edition: 'World English Bible (Catholic)',
@@ -51,7 +51,7 @@ const locales = {
     alternate: 'Alternative reading',
     variation: ' Readings may vary by local calendar or celebration.',
     labels: { first: 'First reading', psalm: 'Responsorial psalm', second: 'Second reading', gospel: 'Gospel', epistle: 'Epistle' },
-    description: 'Find the full Mass readings in the USCCB lectionary. For the daily Gospel and reflection, visit Vatican News.',
+    description: 'This date is outside the saved calendar. See the USCCB lectionary for the full Mass readings.',
     vaticanLabel: 'Reflection on Vatican News',
     vaticanPath: 'en/word-of-the-day',
     usccbLabel: 'View the USCCB lectionary',
@@ -93,7 +93,7 @@ function localDate(now) {
 
 function getPassageMonth(month) {
   if (!passageMonths.has(month)) {
-    const request = fetch(`passages/${month}.json?v=2`)
+    const request = fetch(`passages/${month}.json?v=3`)
       .then(response => {
         if (!response.ok) throw new Error('Could not load passages');
         return response.json();
